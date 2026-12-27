@@ -1,7 +1,9 @@
 import content from "@/data/portfolio.json";
 
 export type PortfolioImage = { src: string; width: number; height: number; alt: string; animated?: boolean };
-export type GalleryBlock = { type: "image" | "wall"; images: PortfolioImage[] };
+export type GalleryBlock =
+  | { type: "image"; images: PortfolioImage[]; videoSrc?: string }
+  | { type: "wall"; images: PortfolioImage[] };
 export type ProjectRole = { name: string; contribution: number };
 
 export type PortfolioFloat = PortfolioImage;

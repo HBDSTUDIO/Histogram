@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { projects, siteSettings, type GalleryBlock, type PortfolioImage, type Project } from "@/lib/content";
 import SiteChrome from "@/components/site-chrome";
 import LightboxImage from "@/components/lightbox-image";
+import GalleryVideo from "@/components/gallery-video";
 
 function flatten(items: Project[]): Project[] { return items.flatMap((item) => [item, ...flatten(item.children ?? [])]); }
 const allProjects = flatten(projects);
@@ -66,7 +67,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     {project.isCollection ? <section className="child-project-grid" aria-label={`${project.title} projects`}>{(project.children ?? []).map((child) => <Link className="child-project-card" href={`/project/${child.slug}`} key={child.slug}><div className="child-project-image"><Image src={child.cover.src} alt={child.cover.alt} fill sizes="(max-width: 700px) 100vw, 40vw" unoptimized={child.cover.animated} /></div><span>{child.title}</span></Link>)}</section> : <section className="project-gallery" aria-label={`${project.title} images`}>
       {galleryBlocks.map((block, index) => block.type === "wall"
         ? <PhotoWall images={block.images} label={`${project.title} photo wall ${index + 1}`} key={`wall-${index}`} />
-        : <GalleryImage image={block.images[0]} key={block.images[0].src} />)}
+        : block.videoSrc
+          ? <GalleryVideo src={block.videoSrc} poster={block.images[0]} key={block.videoSrc} />
+          : <GalleryImage image={block.images[0]} key={block.images[0].src} />)}
     </section>}
     <footer className="project-footer"><Link href="/">← All work</Link><Link href="/contact">Contact</Link><a href="#top">Back to top ↑</a></footer>
   </div></main></SiteChrome>;

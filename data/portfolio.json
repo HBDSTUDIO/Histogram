@@ -45,18 +45,21 @@
       "title": "Personal Work",
       "order": 1,
       "categories": [
+        "personal",
         "still life",
         "wedding",
         "Trip",
         "Personal work",
         "trip",
-        "product"
+        "product",
+        "namecard"
       ]
     },
     {
       "title": "Commercial Work",
       "order": 2,
       "categories": [
+        "Portrait",
         "Food",
         "Beauty",
         "21SS",
@@ -77,6 +80,204 @@
     }
   ],
   "projects": [
+    {
+      "slug": "blossom",
+      "title": "활짝",
+      "section": "Personal Work",
+      "sectionOrder": 1,
+      "projectOrder": 0,
+      "category": "personal",
+      "summary": "",
+      "year": "2026",
+      "role": "Design, Branding, Photography",
+      "roles": [
+        {
+          "name": "Design",
+          "contribution": 100
+        },
+        {
+          "name": "Branding",
+          "contribution": 100
+        },
+        {
+          "name": "Photography",
+          "contribution": 100
+        }
+      ],
+      "contribution": 0,
+      "client": "",
+      "cover": {
+        "src": "/media/portfolio/blossom/01.webp",
+        "width": 2001,
+        "height": 2700,
+        "alt": "활짝 1"
+      },
+      "images": [
+        {
+          "src": "/media/portfolio/blossom/01.webp",
+          "width": 2001,
+          "height": 2700,
+          "alt": "활짝 1"
+        },
+        {
+          "src": "/media/portfolio/blossom/02.webp",
+          "width": 2001,
+          "height": 2700,
+          "alt": "활짝 2"
+        },
+        {
+          "src": "/media/portfolio/blossom/03.webp",
+          "width": 2160,
+          "height": 2700,
+          "alt": "활짝 3"
+        },
+        {
+          "src": "/media/portfolio/blossom/04.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "활짝 4"
+        },
+        {
+          "src": "/media/portfolio/blossom/05.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "활짝 5"
+        },
+        {
+          "src": "/media/portfolio/blossom/06.webp",
+          "width": 2048,
+          "height": 3070,
+          "alt": "활짝 6"
+        },
+        {
+          "src": "/media/portfolio/blossom/07.webp",
+          "width": 2048,
+          "height": 3070,
+          "alt": "활짝 7"
+        },
+        {
+          "src": "/media/portfolio/blossom/08.webp",
+          "width": 2048,
+          "height": 1517,
+          "alt": "활짝 8"
+        },
+        {
+          "src": "/media/portfolio/blossom/09.webp",
+          "width": 1080,
+          "height": 800,
+          "alt": "활짝 9"
+        }
+      ],
+      "wallImages": [],
+      "wallInsertAfter": 0,
+      "galleryBlocks": [
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/01.webp",
+              "width": 2001,
+              "height": 2700,
+              "alt": "활짝 1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/02.webp",
+              "width": 2001,
+              "height": 2700,
+              "alt": "활짝 2"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/03.webp",
+              "width": 2160,
+              "height": 2700,
+              "alt": "활짝 3"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/04.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "활짝 4"
+            }
+          ],
+          "videoSrc": "/media/portfolio/blossom/04.mp4"
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/05.webp",
+              "width": 1080,
+              "height": 1350,
+              "alt": "활짝 5"
+            }
+          ],
+          "videoSrc": "/media/portfolio/blossom/05.mp4"
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/06.webp",
+              "width": 2048,
+              "height": 3070,
+              "alt": "활짝 6"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/07.webp",
+              "width": 2048,
+              "height": 3070,
+              "alt": "활짝 7"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/08.webp",
+              "width": 2048,
+              "height": 1517,
+              "alt": "활짝 8"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/blossom/09.webp",
+              "width": 1080,
+              "height": 800,
+              "alt": "활짝 9"
+            }
+          ]
+        }
+      ],
+      "featured": false,
+      "homeOrder": null,
+      "children": [],
+      "isCollection": false
+    },
     {
       "slug": "ycc",
       "title": "Young Coffee Crew",
@@ -2912,6 +3113,615 @@
               "width": 3200,
               "height": 2667,
               "alt": "sooldamwha 16"
+            }
+          ]
+        }
+      ],
+      "featured": false,
+      "homeOrder": null,
+      "children": [],
+      "isCollection": false
+    },
+    {
+      "slug": "namecard",
+      "title": "namecard",
+      "section": "Personal Work",
+      "sectionOrder": 1,
+      "projectOrder": 11,
+      "category": "namecard",
+      "summary": "",
+      "year": "2026",
+      "role": "Design, Branding",
+      "roles": [
+        {
+          "name": "Design",
+          "contribution": 100
+        },
+        {
+          "name": "Branding",
+          "contribution": 100
+        }
+      ],
+      "contribution": 0,
+      "client": "",
+      "cover": {
+        "src": "/media/portfolio/namecard/01.webp",
+        "width": 2000,
+        "height": 2700,
+        "alt": "namecard 1"
+      },
+      "images": [
+        {
+          "src": "/media/portfolio/namecard/01.webp",
+          "width": 2000,
+          "height": 2700,
+          "alt": "namecard 1"
+        },
+        {
+          "src": "/media/portfolio/namecard/02.webp",
+          "width": 1188,
+          "height": 1600,
+          "alt": "namecard 2"
+        },
+        {
+          "src": "/media/portfolio/namecard/03.webp",
+          "width": 1188,
+          "height": 1600,
+          "alt": "namecard 3"
+        },
+        {
+          "src": "/media/portfolio/namecard/04.webp",
+          "width": 1188,
+          "height": 1600,
+          "alt": "namecard 4"
+        }
+      ],
+      "wallImages": [],
+      "wallInsertAfter": 0,
+      "galleryBlocks": [
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/namecard/01.webp",
+              "width": 2000,
+              "height": 2700,
+              "alt": "namecard 1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/namecard/02.webp",
+              "width": 1188,
+              "height": 1600,
+              "alt": "namecard 2"
+            }
+          ],
+          "videoSrc": "/media/portfolio/namecard/02.mp4"
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/namecard/03.webp",
+              "width": 1188,
+              "height": 1600,
+              "alt": "namecard 3"
+            }
+          ],
+          "videoSrc": "/media/portfolio/namecard/03.mp4"
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/namecard/04.webp",
+              "width": 1188,
+              "height": 1600,
+              "alt": "namecard 4"
+            }
+          ],
+          "videoSrc": "/media/portfolio/namecard/04.mp4"
+        }
+      ],
+      "featured": false,
+      "homeOrder": null,
+      "children": [],
+      "isCollection": false
+    },
+    {
+      "slug": "swejw",
+      "title": "wedding",
+      "section": "Personal Work",
+      "sectionOrder": 1,
+      "projectOrder": 12,
+      "category": "wedding",
+      "summary": "",
+      "year": "2026",
+      "role": "photography",
+      "roles": [
+        {
+          "name": "photography",
+          "contribution": 100
+        }
+      ],
+      "contribution": 0,
+      "client": "",
+      "cover": {
+        "src": "/media/portfolio/swejw/01.webp",
+        "width": 3200,
+        "height": 4320,
+        "alt": "wedding 1"
+      },
+      "images": [
+        {
+          "src": "/media/portfolio/swejw/01.webp",
+          "width": 3200,
+          "height": 4320,
+          "alt": "wedding 1"
+        },
+        {
+          "src": "/media/portfolio/swejw/02.webp",
+          "width": 3200,
+          "height": 4320,
+          "alt": "wedding 2"
+        },
+        {
+          "src": "/media/portfolio/swejw/03.webp",
+          "width": 3200,
+          "height": 4319,
+          "alt": "wedding 3"
+        },
+        {
+          "src": "/media/portfolio/swejw/04.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "wedding 4"
+        },
+        {
+          "src": "/media/portfolio/swejw/05.webp",
+          "width": 3200,
+          "height": 4686,
+          "alt": "wedding 5"
+        },
+        {
+          "src": "/media/portfolio/swejw/06.webp",
+          "width": 3200,
+          "height": 4686,
+          "alt": "wedding 6"
+        },
+        {
+          "src": "/media/portfolio/swejw/07.webp",
+          "width": 3200,
+          "height": 2185,
+          "alt": "wedding 7"
+        }
+      ],
+      "wallImages": [],
+      "wallInsertAfter": 0,
+      "galleryBlocks": [
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/01.webp",
+              "width": 3200,
+              "height": 4320,
+              "alt": "wedding 1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/02.webp",
+              "width": 3200,
+              "height": 4320,
+              "alt": "wedding 2"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/03.webp",
+              "width": 3200,
+              "height": 4319,
+              "alt": "wedding 3"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/04.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "wedding 4"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/05.webp",
+              "width": 3200,
+              "height": 4686,
+              "alt": "wedding 5"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/06.webp",
+              "width": 3200,
+              "height": 4686,
+              "alt": "wedding 6"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/swejw/07.webp",
+              "width": 3200,
+              "height": 2185,
+              "alt": "wedding 7"
+            }
+          ]
+        }
+      ],
+      "featured": false,
+      "homeOrder": null,
+      "children": [],
+      "isCollection": false
+    },
+    {
+      "slug": "duedanceprofile",
+      "title": "Duedance portrait",
+      "section": "Commercial Work",
+      "sectionOrder": 2,
+      "projectOrder": 0,
+      "category": "Portrait",
+      "summary": "",
+      "year": "2026",
+      "role": "Photography",
+      "roles": [
+        {
+          "name": "Photography",
+          "contribution": 100
+        }
+      ],
+      "contribution": 0,
+      "client": "Duedance",
+      "cover": {
+        "src": "/media/portfolio/duedanceprofile/01.webp",
+        "width": 3200,
+        "height": 4798,
+        "alt": "Duedance portrait 1"
+      },
+      "images": [
+        {
+          "src": "/media/portfolio/duedanceprofile/01.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 1"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/02.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 2"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/03.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 3"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/04.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 4"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/05.webp",
+          "width": 3200,
+          "height": 4320,
+          "alt": "Duedance portrait 5"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/06.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 6"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/09.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 9"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/10.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 10"
+        }
+      ],
+      "wallImages": [
+        {
+          "src": "/media/portfolio/duedanceprofile/07.webp",
+          "width": 3200,
+          "height": 4797,
+          "alt": "Duedance portrait 7"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/08.webp",
+          "width": 3200,
+          "height": 4323,
+          "alt": "Duedance portrait 8"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/11.webp",
+          "width": 3200,
+          "height": 4319,
+          "alt": "Duedance portrait 11"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/12.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 12"
+        },
+        {
+          "src": "/media/portfolio/duedanceprofile/13.webp",
+          "width": 3200,
+          "height": 4798,
+          "alt": "Duedance portrait 13"
+        }
+      ],
+      "wallInsertAfter": 6,
+      "galleryBlocks": [
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/01.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/02.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 2"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/03.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 3"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/04.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 4"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/05.webp",
+              "width": 3200,
+              "height": 4320,
+              "alt": "Duedance portrait 5"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/06.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 6"
+            }
+          ]
+        },
+        {
+          "type": "wall",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/07.webp",
+              "width": 3200,
+              "height": 4797,
+              "alt": "Duedance portrait 7"
+            },
+            {
+              "src": "/media/portfolio/duedanceprofile/08.webp",
+              "width": 3200,
+              "height": 4323,
+              "alt": "Duedance portrait 8"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/09.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 9"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/10.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 10"
+            }
+          ]
+        },
+        {
+          "type": "wall",
+          "images": [
+            {
+              "src": "/media/portfolio/duedanceprofile/11.webp",
+              "width": 3200,
+              "height": 4319,
+              "alt": "Duedance portrait 11"
+            },
+            {
+              "src": "/media/portfolio/duedanceprofile/12.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 12"
+            },
+            {
+              "src": "/media/portfolio/duedanceprofile/13.webp",
+              "width": 3200,
+              "height": 4798,
+              "alt": "Duedance portrait 13"
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "homeOrder": 0,
+      "children": [],
+      "isCollection": false
+    },
+    {
+      "slug": "theplay",
+      "title": "The play - 놀이전쟁",
+      "section": "Commercial Work",
+      "sectionOrder": 2,
+      "projectOrder": 1,
+      "category": "Portrait",
+      "summary": "",
+      "year": "2026",
+      "role": "Photography",
+      "roles": [
+        {
+          "name": "Photography",
+          "contribution": 100
+        }
+      ],
+      "contribution": 0,
+      "client": "Duedance, MBC",
+      "cover": {
+        "src": "/media/portfolio/theplay/01.webp",
+        "width": 1080,
+        "height": 1412,
+        "alt": "The play - 놀이전쟁 1"
+      },
+      "images": [
+        {
+          "src": "/media/portfolio/theplay/01.webp",
+          "width": 1080,
+          "height": 1412,
+          "alt": "The play - 놀이전쟁 1"
+        },
+        {
+          "src": "/media/portfolio/theplay/02.webp",
+          "width": 1080,
+          "height": 1412,
+          "alt": "The play - 놀이전쟁 2"
+        },
+        {
+          "src": "/media/portfolio/theplay/03.webp",
+          "width": 1080,
+          "height": 1412,
+          "alt": "The play - 놀이전쟁 3"
+        },
+        {
+          "src": "/media/portfolio/theplay/04.webp",
+          "width": 1080,
+          "height": 1412,
+          "alt": "The play - 놀이전쟁 4"
+        }
+      ],
+      "wallImages": [],
+      "wallInsertAfter": 0,
+      "galleryBlocks": [
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/theplay/01.webp",
+              "width": 1080,
+              "height": 1412,
+              "alt": "The play - 놀이전쟁 1"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/theplay/02.webp",
+              "width": 1080,
+              "height": 1412,
+              "alt": "The play - 놀이전쟁 2"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/theplay/03.webp",
+              "width": 1080,
+              "height": 1412,
+              "alt": "The play - 놀이전쟁 3"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "images": [
+            {
+              "src": "/media/portfolio/theplay/04.webp",
+              "width": 1080,
+              "height": 1412,
+              "alt": "The play - 놀이전쟁 4"
             }
           ]
         }

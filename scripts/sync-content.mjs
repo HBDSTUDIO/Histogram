@@ -1,6 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import sharp from "sharp";
 import { syncCameraAssets } from "./sync-camera.mjs";
 
@@ -12,6 +15,26 @@ const floatOutputRoot = path.join(projectRoot, "public", "media", "float");
 const dataFile = path.join(projectRoot, "data", "portfolio.json");
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".avif", ".gif"]);
 const collator = new Intl.Collator("ko", { numeric: true, sensitivity: "base" });
+const run = promisify(execFile);
+
+function isVideo(name) {
+  return path.extname(name).toLowerCase() === ".mp4";
+}
+
+async function copyVideo(inputPath, outputPath, posterPath) {
+  const temporaryPoster = posterPath + ".jpg";
+  try {
+    await run("swift", [
+      "-module-cache-path", path.join(os.tmpdir(), "histogram-swift-module-cache"),
+      path.join(scriptDir, "video-poster.swift"), inputPath, temporaryPoster,
+    ]);
+    const dimensions = await convertImage(temporaryPoster, posterPath);
+    await fs.copyFile(inputPath, outputPath);
+    return dimensions;
+  } finally {
+    await fs.rm(temporaryPoster, { force: true });
+  }
+}
 
 function orderedName(name) {
   const match = name.match(/^\s*(\d+)[\s._-]+(.+)$/u);
@@ -162,11 +185,11 @@ async function main() {
       usedSlugs.add(slug);
 
       const entries = await fs.readdir(projectRootPath, { withFileTypes: true });
-      const sourceImages = entries.filter((entry) => entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase())).map((entry) => entry.name).sort((a, b) => imageOrder(a).order - imageOrder(b).order || collator.compare(a, b));
+      const sourceMedia = entries.filter((entry) => entry.isFile() && (isVideo(entry.name) || imageExtensions.has(path.extname(entry.name).toLowerCase()))).map((entry) => entry.name).sort((a, b) => imageOrder(a).order - imageOrder(b).order || collator.compare(a, b));
       const childFolders = entries.filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).map((entry) => entry.name).sort(collator.compare);
       const children = [];
       for (const childFolder of childFolders) children.push(await buildProject(childFolder, path.join(projectRootPath, childFolder), slug));
-      if (sourceImages.length === 0 && children.length === 0) throw new Error(`${projectFolder} 폴더에 이미지 또는 하위 프로젝트가 없습니다.`);
+      if (sourceMedia.length === 0 && children.length === 0) throw new Error(`${projectFolder} 폴더에 사진, 영상 또는 하위 프로젝트가 없습니다.`);
 
       const projectOutput = path.join(outputRoot, ...slug.split("/"));
       await fs.mkdir(projectOutput, { recursive: true });
@@ -174,12 +197,20 @@ async function main() {
       const wallImages = [];
       const galleryBlocks = [];
       let normalCountBeforeWall = null;
-      for (const [index, imageName] of sourceImages.entries()) {
+      for (const [index, imageName] of sourceMedia.entries()) {
         const outputName = `${String(index + 1).padStart(2, "0")}.webp`;
         const outputPath = path.join(projectOutput, outputName);
-        const imageMeta = await convertImage(path.join(projectRootPath, imageName), outputPath);
+        const inputPath = path.join(projectRootPath, imageName);
+        const videoName = outputName.replace(/\.webp$/u, ".mp4");
+        const video = isVideo(imageName);
+        const imageMeta = video
+          ? await copyVideo(inputPath, path.join(projectOutput, videoName), outputPath)
+          : await convertImage(inputPath, outputPath);
         const image = { src: `/media/portfolio/${slug}/${outputName}`, ...imageMeta, alt: field(meta, `이미지${index + 1}설명`, `image${index + 1}alt`) || `${title} ${index + 1}` };
-        if (imageOrder(imageName).isWall) {
+        if (video) {
+          images.push(image);
+          galleryBlocks.push({ type: "image", images: [image], videoSrc: "/media/portfolio/" + slug + "/" + videoName });
+        } else if (imageOrder(imageName).isWall) {
           if (normalCountBeforeWall === null) normalCountBeforeWall = images.length;
           wallImages.push(image);
           const lastBlock = galleryBlocks.at(-1);
