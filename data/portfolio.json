@@ -3624,7 +3624,7 @@
         }
       ],
       "featured": true,
-      "homeOrder": 0,
+      "homeOrder": 3,
       "children": [],
       "isCollection": false
     },
@@ -4220,7 +4220,7 @@
         }
       ],
       "featured": true,
-      "homeOrder": 3,
+      "homeOrder": 4,
       "children": [],
       "isCollection": false
     },
@@ -5928,7 +5928,7 @@
         }
       ],
       "featured": true,
-      "homeOrder": 4,
+      "homeOrder": 5,
       "children": [],
       "isCollection": false
     },
