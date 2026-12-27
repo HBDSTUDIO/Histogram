@@ -50,6 +50,7 @@
         "wedding",
         "Trip",
         "Personal work",
+        "magazine",
         "trip",
         "product",
         "namecard"
@@ -2002,13 +2003,25 @@
       "section": "Personal Work",
       "sectionOrder": 1,
       "projectOrder": 6,
-      "category": "Personal work",
+      "category": "magazine",
       "summary": "",
       "year": "2025",
-      "role": "Photography 100 Styling",
+      "role": "Photography, Styling, Design, Branding",
       "roles": [
         {
-          "name": "Photography 100 Styling",
+          "name": "Photography",
+          "contribution": 100
+        },
+        {
+          "name": "Styling",
+          "contribution": 100
+        },
+        {
+          "name": "Design",
+          "contribution": 100
+        },
+        {
+          "name": "Branding",
           "contribution": 100
         }
       ],
@@ -3630,7 +3643,7 @@
     },
     {
       "slug": "theplay",
-      "title": "The play - 놀이전쟁",
+      "title": "더 플레이 놀이전쟁",
       "section": "Commercial Work",
       "sectionOrder": 2,
       "projectOrder": 1,
@@ -3650,32 +3663,32 @@
         "src": "/media/portfolio/theplay/01.webp",
         "width": 1080,
         "height": 1412,
-        "alt": "The play - 놀이전쟁 1"
+        "alt": "더 플레이 놀이전쟁 1"
       },
       "images": [
         {
           "src": "/media/portfolio/theplay/01.webp",
           "width": 1080,
           "height": 1412,
-          "alt": "The play - 놀이전쟁 1"
+          "alt": "더 플레이 놀이전쟁 1"
         },
         {
           "src": "/media/portfolio/theplay/02.webp",
           "width": 1080,
           "height": 1412,
-          "alt": "The play - 놀이전쟁 2"
+          "alt": "더 플레이 놀이전쟁 2"
         },
         {
           "src": "/media/portfolio/theplay/03.webp",
           "width": 1080,
           "height": 1412,
-          "alt": "The play - 놀이전쟁 3"
+          "alt": "더 플레이 놀이전쟁 3"
         },
         {
           "src": "/media/portfolio/theplay/04.webp",
           "width": 1080,
           "height": 1412,
-          "alt": "The play - 놀이전쟁 4"
+          "alt": "더 플레이 놀이전쟁 4"
         }
       ],
       "wallImages": [],
@@ -3688,7 +3701,7 @@
               "src": "/media/portfolio/theplay/01.webp",
               "width": 1080,
               "height": 1412,
-              "alt": "The play - 놀이전쟁 1"
+              "alt": "더 플레이 놀이전쟁 1"
             }
           ]
         },
@@ -3699,7 +3712,7 @@
               "src": "/media/portfolio/theplay/02.webp",
               "width": 1080,
               "height": 1412,
-              "alt": "The play - 놀이전쟁 2"
+              "alt": "더 플레이 놀이전쟁 2"
             }
           ]
         },
@@ -3710,7 +3723,7 @@
               "src": "/media/portfolio/theplay/03.webp",
               "width": 1080,
               "height": 1412,
-              "alt": "The play - 놀이전쟁 3"
+              "alt": "더 플레이 놀이전쟁 3"
             }
           ]
         },
@@ -3721,7 +3734,7 @@
               "src": "/media/portfolio/theplay/04.webp",
               "width": 1080,
               "height": 1412,
-              "alt": "The play - 놀이전쟁 4"
+              "alt": "더 플레이 놀이전쟁 4"
             }
           ]
         }
