@@ -136,7 +136,30 @@ async function convertImage(inputPath, outputPath) {
   };
 }
 
-async function main() {
+async function replaceGeneratedMedia(staging, files) {
+  const previous = [];
+  const installed = [];
+  try {
+    for (const [source, target] of files) {
+      if (await exists(target)) {
+        const backup = path.join(staging, "previous-" + path.basename(target));
+        await fs.rename(target, backup);
+        previous.push([backup, target]);
+      }
+      await fs.rename(source, target);
+      installed.push([target, source]);
+    }
+  } catch (error) {
+    for (const [target, source] of installed.reverse()) await fs.rename(target, source);
+    for (const [backup, target] of previous.reverse()) await fs.rename(backup, target);
+    throw error;
+  }
+}
+
+async function generate(staging) {
+  const stagedPortfolio = path.join(staging, "portfolio");
+  const stagedFloat = path.join(staging, "float");
+  const stagedData = path.join(staging, "portfolio.json");
   if (!(await exists(sourceRoot))) throw new Error("portfolio-content 폴더가 없습니다.");
 
   const mainOrder = new Map();
@@ -151,10 +174,8 @@ async function main() {
   const sections = [];
   const usedSlugs = new Set();
 
-  await fs.rm(outputRoot, { recursive: true, force: true });
-  await fs.rm(floatOutputRoot, { recursive: true, force: true });
-  await fs.mkdir(outputRoot, { recursive: true });
-  await fs.mkdir(floatOutputRoot, { recursive: true });
+  await fs.mkdir(stagedPortfolio);
+  await fs.mkdir(stagedFloat);
 
   const floatImages = [];
   const floatRoot = path.join(sourceRoot, "Float");
@@ -164,7 +185,7 @@ async function main() {
     .sort((a, b) => imageOrder(a).order - imageOrder(b).order || collator.compare(a, b));
   for (const [index, imageName] of floatFiles.slice(0, 5).entries()) {
     const outputName = `${String(index + 1).padStart(2, "0")}.webp`;
-    const outputPath = path.join(floatOutputRoot, outputName);
+    const outputPath = path.join(stagedFloat, outputName);
     const imageMeta = await convertImage(path.join(floatRoot, imageName), outputPath);
     floatImages.push({ src: `/media/float/${outputName}`, ...imageMeta, alt: `Park Hojun image ${index + 1}` });
   }
@@ -191,7 +212,7 @@ async function main() {
       for (const childFolder of childFolders) children.push(await buildProject(childFolder, path.join(projectRootPath, childFolder), slug));
       if (sourceMedia.length === 0 && children.length === 0) throw new Error(`${projectFolder} 폴더에 사진, 영상 또는 하위 프로젝트가 없습니다.`);
 
-      const projectOutput = path.join(outputRoot, ...slug.split("/"));
+      const projectOutput = path.join(stagedPortfolio, ...slug.split("/"));
       await fs.mkdir(projectOutput, { recursive: true });
       const images = [];
       const wallImages = [];
@@ -262,9 +283,21 @@ async function main() {
   };
 
   await fs.mkdir(path.dirname(dataFile), { recursive: true });
-  await fs.writeFile(dataFile, `${JSON.stringify({ siteSettings, floatImages, sections, projects }, null, 2)}\n`, "utf8");
+  await fs.writeFile(stagedData, `${JSON.stringify({ siteSettings, floatImages, sections, projects }, null, 2)}\n`, "utf8");
+  await replaceGeneratedMedia(staging, [
+    [stagedPortfolio, outputRoot], [stagedFloat, floatOutputRoot], [stagedData, dataFile],
+  ]);
   await syncCameraAssets();
   console.log(`완료: 프로젝트 ${projects.length}개, 웹 이미지 ${projects.reduce((sum, project) => sum + project.images.length + project.wallImages.length, 0)}개, Float ${floatImages.length}개`);
+}
+
+async function main() {
+  const staging = await fs.mkdtemp(path.join(projectRoot, ".content-sync-"));
+  try {
+    await generate(staging);
+  } finally {
+    await fs.rm(staging, { recursive: true, force: true });
+  }
 }
 
 main().catch((error) => {
