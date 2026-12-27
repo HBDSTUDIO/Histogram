@@ -275,7 +275,7 @@ async function generate(staging) {
   const siteSettings = {
     name: field(settings, "이름", "name") || "Park Hojun",
     label: field(settings, "라벨", "label") || "Portfolio",
-    years: field(settings, "기간", "years") || "2020 to 2026",
+    years: field(settings, "기간", "years") || "2020 to 2027",
     phone: field(settings, "전화번호", "phone"),
     email: field(settings, "이메일", "email"),
     instagram: field(settings, "인스타그램", "instagram"),

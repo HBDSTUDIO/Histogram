@@ -9,14 +9,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export function makeRoutines(projects) {
   const flatten = (items) => items.flatMap((item) => [item, ...flatten(item.children ?? [])]);
   const seen = new Set();
-  const groups = flatten(projects).map((project) => ({
-    slug: project.slug,
-    images: [...project.images, ...project.wallImages].filter((photo) => {
-      if (photo.animated || seen.has(photo.src)) return false;
+  const groups = flatten(projects).map((project) => {
+    const videoPosters = new Set((project.galleryBlocks ?? [])
+      .filter((block) => block.videoSrc)
+      .flatMap((block) => block.images.map((image) => image.src)));
+    const images = [...project.images, ...project.wallImages].filter((photo) => {
+      if (photo.animated || videoPosters.has(photo.src) || seen.has(photo.src)) return false;
       seen.add(photo.src);
       return true;
-    }),
-  })).filter((group) => group.images.length);
+    });
+    return { slug: project.slug, images };
+  }).filter((group) => group.images.length);
   if (seen.size < 20) throw new Error("카메라에는 서로 다른 정지 사진이 20장 이상 필요합니다.");
   return Array.from({ length: 10 }, (_, routine) => {
     let seed = 20260907 + routine * 7919;
